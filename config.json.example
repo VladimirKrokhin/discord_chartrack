@@ -1,0 +1,11 @@
+{
+  "DISCORD_TOKEN": "YOUR_DISCORD_AUTH_TOKEN",
+  "CHANNELS_TO_TRACK": {
+    "location_name1": "channel_id1",
+    "location_name2": "channel_id2",
+    "location_name3": "channel_id3",
+  },
+  "DATABASE_FILE": "chartrack.db",
+  "FETCH_CHUNK_SIZE": 50,
+  "MONITOR_INTERVAL_SECONDS": 360
+}
