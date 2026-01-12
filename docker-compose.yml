@@ -1,0 +1,9 @@
+services:
+  chartrack:
+    build: .
+    volumes:
+      - ./config.json:/app/config.json
+      - ./chartrack.db:/app/chartrack.db
+    command: ["python", "main.py", "monitor"]
+    environment:
+      - PYTHONUNBUFFERED=1
