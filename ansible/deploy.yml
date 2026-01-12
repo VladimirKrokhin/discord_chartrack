@@ -1,0 +1,41 @@
+---
+- name: Deploy Discord CharTrack application
+  hosts: servers
+  become: no
+  tasks:
+    - name: Create project directory on remote server
+      file:
+        path: ~/discord_chartrack
+        state: directory
+
+    - name: Copy project files to remote server
+      copy:
+        src: ../
+        dest: ~/discord_chartrack/
+        exclude:
+          - .git/
+          - __pycache__/
+          - app.log
+          - chartrack.db
+          - ansible/
+
+    - name: Ensure config.json exists (copy example if not present)
+      copy:
+        src: ../config.json
+        dest: ~/discord_chartrack/config.json
+      ignore_errors: yes
+
+    - name: Run docker-compose up
+      command: docker-compose up --build -d
+      args:
+        chdir: ~/discord_chartrack
+
+    - name: Check if application is running
+      command: docker-compose ps
+      args:
+        chdir: ~/discord_chartrack
+      register: compose_status
+
+    - name: Display compose status
+      debug:
+        msg: "{{ compose_status.stdout }}"
